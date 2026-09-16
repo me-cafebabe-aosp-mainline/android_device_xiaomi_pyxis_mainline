@@ -12,9 +12,6 @@ $(call inherit-product, device/xiaomi/mi710-mainline/device.mk)
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
-# Audio
-TARGET_AUDIO_HAL := default-aidl # temporary
-
 # Boot animation
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2340
