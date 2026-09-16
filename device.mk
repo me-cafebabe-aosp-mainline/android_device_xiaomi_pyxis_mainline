@@ -5,20 +5,15 @@
 
 DEVICE_PATH := device/xiaomi/pyxis_mainline
 
-# Inherit options from mainline/qcom-common
-## SoC
-TARGET_QCOM_SOC := sdm710
-## TODO: Bringup the corresponding hardware and remove the following definitions
-TARGET_AUDIO_HAL := default-aidl
-TARGET_SUPPORTS_SUSPEND := false
-include device/mainline/qcom-common/optional/options.mk
-
 # Inherit from mi710-mainline
 $(call inherit-product, device/xiaomi/mi710-mainline/device.mk)
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+
+# Audio
+TARGET_AUDIO_HAL := default-aidl # temporary
 
 # Boot animation
 TARGET_SCREEN_WIDTH := 1080
@@ -36,6 +31,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.pyxis.rc \
     ueventd.pyxis.rc
+
+# SoC
+TARGET_QCOM_SOC := sdm710
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
